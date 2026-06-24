@@ -1,8 +1,7 @@
-package org.example.ecommerce.mapper;
+package org.example.ecommerce.features.category;
 
-import org.example.ecommerce.domain.Category;
-import org.example.ecommerce.dto.CategoryResponse;
-import org.example.ecommerce.dto.CreateCategoryRequest;
+import org.example.ecommerce.features.category.dto.CategoryResponse;
+import org.example.ecommerce.features.category.dto.CreateCategoryRequest;
 import org.mapstruct.Mapper;
 
 

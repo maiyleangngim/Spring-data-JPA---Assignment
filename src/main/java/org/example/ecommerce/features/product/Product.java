@@ -1,9 +1,11 @@
-package org.example.ecommerce.domain;
+package org.example.ecommerce.features.product;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.example.ecommerce.features.order.OrderLine;
+import org.example.ecommerce.features.category.Category;
 
 import java.math.BigDecimal;
 import java.util.List;

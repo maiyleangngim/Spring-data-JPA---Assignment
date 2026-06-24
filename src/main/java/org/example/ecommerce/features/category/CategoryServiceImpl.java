@@ -1,15 +1,10 @@
-package org.example.ecommerce.service.impl;
+package org.example.ecommerce.features.category;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.example.ecommerce.domain.Category;
-import org.example.ecommerce.dto.CategoryResponse;
-import org.example.ecommerce.dto.CreateCategoryRequest;
-import org.example.ecommerce.dto.RequestDto;
-import org.example.ecommerce.mapper.CategoryMapper;
-import org.example.ecommerce.repository.CategoryRepository;
-import org.example.ecommerce.repository.CategoryRepositoryImpl;
-import org.example.ecommerce.service.CategoryService;
+import org.example.ecommerce.features.category.dto.CategoryResponse;
+import org.example.ecommerce.features.category.dto.CreateCategoryRequest;
+import org.example.ecommerce.features.category.dto.RequestDto;
 import org.example.ecommerce.specification.FilterSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

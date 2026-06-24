@@ -1,10 +1,10 @@
-package org.example.ecommerce.repository;
+package org.example.ecommerce.criterialApi;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.*;
 import lombok.RequiredArgsConstructor;
-import org.example.ecommerce.domain.Category;
-import org.example.ecommerce.dto.CreateCategoryRequest;
+import org.example.ecommerce.features.category.Category;
+import org.example.ecommerce.features.category.dto.CreateCategoryRequest;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;

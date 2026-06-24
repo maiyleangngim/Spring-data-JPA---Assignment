@@ -1,4 +1,4 @@
-package org.example.ecommerce.domain;
+package org.example.ecommerce.features.order;
 
 import jakarta.persistence.*;
 import lombok.Getter;

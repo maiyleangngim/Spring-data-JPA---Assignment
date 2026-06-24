@@ -1,7 +1,7 @@
-package org.example.ecommerce.repository;
+package org.example.ecommerce.features.product;
 
-import org.example.ecommerce.domain.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ProductRepository extends JpaRepository<Product, Integer> {
+    Boolean existsByName(String name);
 }

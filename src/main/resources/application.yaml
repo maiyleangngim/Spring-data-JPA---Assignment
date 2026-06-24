@@ -1,3 +1,8 @@
+file:
+  client-path: /file
+  storage-location: C:\\Users\\U-ser\\Documents\\ISTAD\\Spring boot\\ite-file\\
+  base-uri: http://localhost:${server:port}${file:client-path}/
+
 spring:
   jpa:
     hibernate:

@@ -1,4 +1,13 @@
 package org.example.ecommerce.features.file.dto;
 
-public class FileResponse {
+import lombok.Builder;
+
+@Builder
+public record FileUploadResponse(
+        String name,
+        String caption,
+        Long size,
+        String mediaType,
+        String uri
+) {
 }

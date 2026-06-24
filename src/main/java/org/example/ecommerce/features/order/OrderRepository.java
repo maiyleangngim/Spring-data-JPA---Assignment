@@ -1,6 +1,5 @@
-package org.example.ecommerce.repository;
+package org.example.ecommerce.features.order;
 
-import org.example.ecommerce.domain.Order;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

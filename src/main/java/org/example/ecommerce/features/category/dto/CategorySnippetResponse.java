@@ -1,4 +1,7 @@
 package org.example.ecommerce.features.category.dto;
 
-public class CategorySnippetResponse {
+public record CategorySnippetResponse(
+        Integer id,
+        String name
+) {
 }

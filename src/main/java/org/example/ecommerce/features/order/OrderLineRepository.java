@@ -1,6 +1,5 @@
-package org.example.ecommerce.repository;
+package org.example.ecommerce.features.order;
 
-import org.example.ecommerce.domain.OrderLine;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface OrderLineRepository extends JpaRepository<OrderLine, Integer> {

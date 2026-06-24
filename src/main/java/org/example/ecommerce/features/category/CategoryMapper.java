@@ -12,8 +12,6 @@ public interface CategoryMapper {
 
     CategoryResponse mapCategoryToCategoryResponse(Category category);
 
-
-
 }
 
 

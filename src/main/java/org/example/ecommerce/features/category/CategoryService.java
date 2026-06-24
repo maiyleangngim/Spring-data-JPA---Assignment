@@ -2,8 +2,9 @@ package org.example.ecommerce.service;
 
 import org.example.ecommerce.dto.CategoryResponse;
 import org.example.ecommerce.dto.CreateCategoryRequest;
-import org.example.ecommerce.dto.UpdateCategoryRequest;
+import org.example.ecommerce.dto.RequestDto;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -26,6 +27,9 @@ public interface CategoryService {
     CategoryResponse updateCategory(Integer id, CreateCategoryRequest categoryReq);
 
 
+    List<CategoryResponse> searchCategoryByName(String name);
+
+    Page<CategoryResponse> findByCreteria(RequestDto requestDto, Pageable pageable);
 
 
 

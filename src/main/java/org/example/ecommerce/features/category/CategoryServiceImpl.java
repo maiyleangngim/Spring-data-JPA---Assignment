@@ -3,29 +3,34 @@ package org.example.ecommerce.service.impl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.ecommerce.domain.Category;
-import org.example.ecommerce.domain.Product;
 import org.example.ecommerce.dto.CategoryResponse;
 import org.example.ecommerce.dto.CreateCategoryRequest;
-import org.example.ecommerce.dto.UpdateCategoryRequest;
+import org.example.ecommerce.dto.RequestDto;
 import org.example.ecommerce.mapper.CategoryMapper;
 import org.example.ecommerce.repository.CategoryRepository;
+import org.example.ecommerce.repository.CategoryRepositoryImpl;
 import org.example.ecommerce.service.CategoryService;
+import org.example.ecommerce.specification.FilterSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
-@Slf4j  //for log
+@Slf4j  // for log
 @RequiredArgsConstructor // for constructor inject auto
 public class CategoryServiceImpl implements CategoryService {
     private final CategoryRepository categoryRepository;
     private final CategoryMapper categoryMapper;
     private final List<Category> category;
+
+    // specification advanced
+    private final FilterSpecification<Category> categoryFilterSpecification;
 
     // @RequiredArgsConstructor this annotation (shortcut for code injection dependency)
 //    inject dependency
@@ -56,12 +61,11 @@ public class CategoryServiceImpl implements CategoryService {
                     ));
         }
 
-        Category category = new Category();
-        category.setName(createCategoryRequest.name());
-        category.setDescription(createCategoryRequest.description());
-        category.setIcon(createCategoryRequest.icon());
+        Category category = categoryMapper.mapCreateCategoryRequestToCategory(createCategoryRequest);
+
         category.setIsDeleted(false);
         category.setParentCategory(parentCategory);
+
 
         // insert if primary key is null
         // update if primary key has value
@@ -87,8 +91,6 @@ public class CategoryServiceImpl implements CategoryService {
                         "Category code not found"
                 ));
         return categoryMapper.mapCategoryToCategoryResponse(category);
-
-
     }
 
     @Override
@@ -113,7 +115,7 @@ public class CategoryServiceImpl implements CategoryService {
                         HttpStatus.NOT_FOUND,
                         "Category code not found"
                 ));
-        return categoryRepository.findAllCategoryByParentCategoryId(id)
+        return categoryRepository.findAllCategoryByParentCategoryId(category.getId())
                 .stream()
                 .map(categoryMapper::mapCategoryToCategoryResponse)
                 .toList();
@@ -137,7 +139,8 @@ public class CategoryServiceImpl implements CategoryService {
                 .orElseThrow(()-> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Category code not found"
-                ));        category.setName(categoryReq.name());
+                ));
+        category.setName(categoryReq.name());
         category.setDescription(categoryReq.description());
         category.setIcon(categoryReq.icon());
         Category updatedCategory = categoryRepository.save(category);
@@ -145,5 +148,24 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryMapper.mapCategoryToCategoryResponse(updatedCategory);
     }
 
+    @Override
+    public List<CategoryResponse> searchCategoryByName(String name) {
+        List<Category> categoriesSearchByName = categoryRepository.findCategoriesByName(name);
+        return categoriesSearchByName.stream().map(categoryMapper::mapCategoryToCategoryResponse).collect(Collectors.toList());
+    }
 
+    // specification
+    @Override
+    public Page<CategoryResponse> findByCreteria(RequestDto requestDto
+            , Pageable pageable) {
+        Specification<Category> searchSpecification = categoryFilterSpecification
+                .getSearchSpecification(requestDto.getSearchRequestDto()
+                        ,requestDto.getGlobalOperator());
+        return categoryRepository
+                .findAll(searchSpecification, pageable)
+                .map(categoryMapper::mapCategoryToCategoryResponse);
+    }
 }
+
+
+

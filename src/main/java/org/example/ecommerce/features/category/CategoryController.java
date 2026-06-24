@@ -3,9 +3,14 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.ecommerce.dto.CategoryResponse;
 import org.example.ecommerce.dto.CreateCategoryRequest;
+import org.example.ecommerce.dto.RequestDto;
 import org.example.ecommerce.service.CategoryService;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -61,7 +66,20 @@ public class CategoryController {
     }
 
 
+    @GetMapping("/search")
+    public List<CategoryResponse> searchByName(@RequestParam String name){
+        return categoryService.searchCategoryByName(name);
+    }
 
+    @PostMapping("/search")
+    public Page<CategoryResponse> searchCategories(
+            @RequestBody RequestDto requestDto,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size
+       ){
+        Pageable pageable = PageRequest.of(page, size);
+        return categoryService.findByCreteria(requestDto, pageable);
+    };
 
 
 }

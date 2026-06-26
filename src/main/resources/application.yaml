@@ -1,9 +1,15 @@
 file:
   client-path: /file
   storage-location: C:\\Users\\U-ser\\Documents\\ISTAD\\Spring boot\\ite-file\\
-  base-uri: http://localhost:${server:port}${file:client-path}/
+  base-uri: http://localhost:${server.port}${file.client-path}/
 
+server:
+  port: 8080
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
   jpa:
     hibernate:
       ddl-auto: update
@@ -19,3 +25,4 @@ spring:
     password: ${PASSWORD}
   application:
     name: ite-3rd-ecommerce
+

@@ -19,6 +19,8 @@ public class FileUpload {
     private String name;
     private String caption;
 
+    @Column(nullable = false, length = 15)
+    private String extension;
     private Long size;
     private String mediaType;
 

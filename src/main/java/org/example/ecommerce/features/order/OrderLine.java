@@ -24,8 +24,8 @@ public class OrderLine {
     @ManyToOne
     private Product product;
 
-    @Column(nullable = false)
-    private Integer gty;
+    @Column(nullable = false, name = "qty")
+    private Integer qty;
 
     @Column(nullable = false)
     private BigDecimal unitPrice;

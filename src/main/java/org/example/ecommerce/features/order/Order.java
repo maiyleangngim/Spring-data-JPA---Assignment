@@ -32,11 +32,14 @@ public class Order {
     private String remark;
 
     @Column(nullable = false)
-    private Boolean status;
+    private Boolean status; // payment
 
     @Column(nullable = false)
     private LocalDateTime orderedAt;
 
-    @OneToMany(mappedBy = "order")
+    @Column(nullable = false)
+    private Boolean isDeleted;
+
+    @OneToMany(mappedBy = "order",cascade = CascadeType.ALL)
     private List<OrderLine> orderLines;
 }

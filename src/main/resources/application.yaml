@@ -4,8 +4,13 @@ file:
   base-uri: http://localhost:${server.port}${file.client-path}/
 
 server:
-  port: 8080
+  port: 8888
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9999/realms/ite-ecommerce
   servlet:
     multipart:
       max-file-size: 10MB
@@ -25,4 +30,11 @@ spring:
     password: ${PASSWORD}
   application:
     name: ite-3rd-ecommerce
+
+keycloak:
+  server-url: http://localhost:9999
+  realm: master
+  target-realm: ite-ecommerce
+  client-id: ite-ecommerce-spring-api
+  client-secret: QB7T81akhW86e1sFd7eL7GkPdxqJAE9x
 

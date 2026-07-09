@@ -9,6 +9,7 @@ import org.example.ecommerce.features.order.dto.OrderLineDto;
 import org.example.ecommerce.features.order.dto.OrderResponse;
 import org.example.ecommerce.features.product.Product;
 import org.example.ecommerce.features.product.ProductRepository;
+import org.example.ecommerce.security.SecurityUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -52,11 +53,16 @@ public class OrderServiceImpl implements OrderService{
         if(!isValidTrue){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid order line.");
         }
-        order.setCustomerId("ISTAD");
+
+
         order.setOrderLines(orderLines);
+
+        order.setCustomerId(SecurityUtils.extractUserId());
+
         order.setIsDeleted(false);
         order.setOrderedAt(LocalDateTime.now());
         order.setStatus(false);
+
         Order savedOrder = orderRepository.save(order);
         return orderMapper.mapOrderToOrderResponse(savedOrder);
     }

@@ -73,8 +73,8 @@ public class CategoryServiceImpl implements CategoryService {
     public Page<CategoryResponse> getAllCategory(int pageNumber, int pageSize) {
         Pageable pageable = PageRequest.of(pageNumber, pageSize);
 
-        Page<Category> categoryResponsePage = categoryRepository.findAll(pageable);
-        return categoryResponsePage.map(categoryMapper::mapCategoryToCategoryResponse);
+        Page<Category> categoryPage = categoryRepository.findAll(pageable);
+        return categoryPage.map(categoryMapper::mapCategoryToCategoryResponse);
     }
 
 
